@@ -52,14 +52,17 @@ lm.v1.contract.review.general
 data/
   matter-classes.ru.json
   external-mappings.example.json
-docs/
-  examples.md
-  glossary.md
-  principles.md
-  versioning.md
-schemas/
-  external-mapping.schema.json
-  matter-class.schema.json
+    docs/
+      classification-workflow.md
+      examples.md
+      glossary.md
+      principles.md
+      versioning.md
+    drafts/
+      cases-intake.md
+    schemas/
+      external-mapping.schema.json
+      matter-class.schema.json
 ```
 
 ## Current Status
@@ -86,6 +89,8 @@ schemas/
 ## Contributing
 
 Предложения по новым классам, переименованиям, маппингам и структуре принимаются через issues и pull requests.
+
+Рабочий процесс классификации описан в [docs/classification-workflow.md](docs/classification-workflow.md). Реальные входящие описания дел можно собирать в [drafts/cases-intake.md](drafts/cases-intake.md), а после согласования переносить в `data/matter-classes.ru.json`.
 
 См. [CONTRIBUTING.md](CONTRIBUTING.md).
 
