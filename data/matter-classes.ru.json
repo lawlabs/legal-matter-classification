@@ -1,0 +1,835 @@
+{
+  "$schema": "../schemas/matter-class.schema.json",
+  "version": "0.1.0-draft",
+  "language": "ru",
+  "namespace": "lm",
+  "classes": [
+    {
+      "code": "lm.v1.housing",
+      "parent_code": null,
+      "title": "Жилищные вопросы и управление недвижимостью",
+      "description": "Юридические дела, связанные с жилыми помещениями, многоквартирными домами, коммунальными услугами, ТСЖ, ТСН и управлением общим имуществом.",
+      "domain": "housing",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "ЖКХ",
+        "жилищное право"
+      ],
+      "examples": [
+        "Взыскание задолженности за ЖКУ",
+        "Подготовка общего собрания собственников"
+      ],
+      "non_examples": [
+        "Спор о кадастровой стоимости земельного участка без связи с МКД"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.utilities",
+      "parent_code": "lm.v1.housing",
+      "title": "Жилищно-коммунальные услуги",
+      "description": "Дела, связанные с начислением, оплатой, качеством и взысканием платы за жилищно-коммунальные услуги.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "utilities"
+      },
+      "aliases": [
+        "коммунальные услуги",
+        "ЖКУ"
+      ],
+      "examples": [
+        "Долг за коммунальные услуги",
+        "Перерасчет платы за коммунальные услуги"
+      ],
+      "non_examples": [
+        "Взносы на капитальный ремонт как самостоятельное требование"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.utilities.debt",
+      "parent_code": "lm.v1.housing.utilities",
+      "title": "Задолженность за жилищно-коммунальные услуги",
+      "description": "Ситуации, где основной предмет связан с наличием, расчетом или взысканием задолженности за ЖКУ.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "utilities",
+        "matter": "debt"
+      },
+      "aliases": [
+        "долг за ЖКУ",
+        "задолженность за коммунальные услуги"
+      ],
+      "examples": [
+        "Расчет долга за содержание жилья",
+        "Расчет пеней за коммунальные услуги"
+      ],
+      "non_examples": [
+        "Долг только по взносам на капитальный ремонт"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.utilities.debt.collection",
+      "parent_code": "lm.v1.housing.utilities.debt",
+      "title": "Взыскание задолженности за жилищно-коммунальные услуги",
+      "description": "Дела о взыскании задолженности за содержание жилья, коммунальные услуги, тепло, электроэнергию, водоснабжение, водоотведение и связанные пени.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "utilities",
+        "matter": "debt",
+        "scenario": "collection"
+      },
+      "aliases": [
+        "взыскание ЖКУ",
+        "взыскание коммунальных платежей"
+      ],
+      "examples": [
+        "Судебный приказ о взыскании долга за ЖКУ",
+        "Иск о взыскании долга за коммунальные услуги"
+      ],
+      "non_examples": [
+        "Взыскание только взносов на капитальный ремонт"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.utilities.debt.collection.court_order",
+      "parent_code": "lm.v1.housing.utilities.debt.collection",
+      "title": "Судебный приказ по задолженности за ЖКУ",
+      "description": "Подготовка, подача, получение, отмена или сопровождение судебного приказа по задолженности за ЖКУ.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "utilities",
+        "matter": "debt",
+        "scenario": "collection",
+        "procedure": "court_order"
+      },
+      "aliases": [
+        "приказ по ЖКУ",
+        "судебный приказ ЖКХ"
+      ],
+      "examples": [
+        "Заявление о вынесении судебного приказа по долгу за ЖКУ"
+      ],
+      "non_examples": [
+        "Исковое производство после отмены судебного приказа"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.utilities.debt.collection.lawsuit",
+      "parent_code": "lm.v1.housing.utilities.debt.collection",
+      "title": "Исковое взыскание задолженности за ЖКУ",
+      "description": "Исковое производство о взыскании задолженности за ЖКУ и связанных начислений.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "utilities",
+        "matter": "debt",
+        "scenario": "collection",
+        "procedure": "lawsuit"
+      },
+      "aliases": [
+        "иск по ЖКУ",
+        "исковое взыскание коммунальных платежей"
+      ],
+      "examples": [
+        "Иск после отмены судебного приказа по долгу за ЖКУ"
+      ],
+      "non_examples": [
+        "Заявление о судебном приказе"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.caprepair",
+      "parent_code": "lm.v1.housing",
+      "title": "Капитальный ремонт",
+      "description": "Дела, связанные со взносами на капитальный ремонт, фондами капитального ремонта, начислениями, долгами и спорами по капремонту.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "caprepair"
+      },
+      "aliases": [
+        "капремонт",
+        "взносы на капитальный ремонт"
+      ],
+      "examples": [
+        "Взыскание долга по капремонту",
+        "Спор о начислениях на капремонт"
+      ],
+      "non_examples": [
+        "Обычные коммунальные платежи без взносов на капремонт"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.caprepair.debt",
+      "parent_code": "lm.v1.housing.caprepair",
+      "title": "Задолженность по взносам на капитальный ремонт",
+      "description": "Ситуации, связанные с наличием, расчетом или взысканием задолженности по взносам на капитальный ремонт.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "caprepair",
+        "matter": "debt"
+      },
+      "aliases": [
+        "долг по капремонту"
+      ],
+      "examples": [
+        "Расчет задолженности по взносам на капитальный ремонт"
+      ],
+      "non_examples": [
+        "Долг только за коммунальные услуги"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.caprepair.debt.collection",
+      "parent_code": "lm.v1.housing.caprepair.debt",
+      "title": "Взыскание задолженности по взносам на капитальный ремонт",
+      "description": "Дела о взыскании задолженности по взносам на капитальный ремонт и связанных пеней.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "caprepair",
+        "matter": "debt",
+        "scenario": "collection"
+      },
+      "aliases": [
+        "взыскание капремонта",
+        "взыскание взносов на капремонт"
+      ],
+      "examples": [
+        "Судебный приказ по долгу за капремонт",
+        "Иск о взыскании взносов на капитальный ремонт"
+      ],
+      "non_examples": [
+        "Взыскание долга за ЖКУ без капремонта"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.combined_debt",
+      "parent_code": "lm.v1.housing",
+      "title": "Объединенная задолженность по жилью, ЖКУ и капремонту",
+      "description": "Ситуации, где в одном деле объединены требования по ЖКУ, содержанию жилья и взносам на капитальный ремонт.",
+      "domain": "housing",
+      "facets": {
+        "matter": "combined_debt"
+      },
+      "aliases": [
+        "ЖКУ и капремонт",
+        "объединенный жилищный долг"
+      ],
+      "examples": [
+        "Единое требование о взыскании ЖКУ и капремонта"
+      ],
+      "non_examples": [
+        "Только ЖКУ",
+        "Только капремонт"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.combined_debt.collection",
+      "parent_code": "lm.v1.housing.combined_debt",
+      "title": "Взыскание задолженности за ЖКУ и капитальный ремонт",
+      "description": "Дела о взыскании в одном производстве задолженности за ЖКУ, содержание жилья, взносы на капитальный ремонт и связанные пени.",
+      "domain": "housing",
+      "facets": {
+        "matter": "combined_debt",
+        "scenario": "collection"
+      },
+      "aliases": [
+        "взыскание ЖКУ и капремонта"
+      ],
+      "examples": [
+        "Иск о взыскании долга за ЖКУ и взносов на капремонт"
+      ],
+      "non_examples": [
+        "Раздельные дела по ЖКУ и капремонту"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.hoa",
+      "parent_code": "lm.v1.housing",
+      "title": "ТСЖ, ТСН и жилищные объединения",
+      "description": "Дела, связанные с созданием, управлением, документами, органами и деятельностью ТСЖ, ТСН и иных жилищных объединений.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "hoa"
+      },
+      "aliases": [
+        "ТСЖ",
+        "ТСН",
+        "товарищество собственников жилья"
+      ],
+      "examples": [
+        "Подготовка устава ТСЖ",
+        "Сопровождение общего собрания ТСЖ"
+      ],
+      "non_examples": [
+        "Обычный договор управления с управляющей организацией без ТСЖ"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.hoa.charter",
+      "parent_code": "lm.v1.housing.hoa",
+      "title": "Устав ТСЖ или ТСН",
+      "description": "Дела, связанные с разработкой, проверкой, изменением и регистрацией устава ТСЖ или ТСН.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "hoa",
+        "matter": "charter"
+      },
+      "aliases": [
+        "устав ТСЖ",
+        "устав ТСН"
+      ],
+      "examples": [
+        "Новая редакция устава ТСЖ",
+        "Проверка устава ТСН"
+      ],
+      "non_examples": [
+        "Протокол общего собрания без изменения устава"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.hoa.charter.drafting",
+      "parent_code": "lm.v1.housing.hoa.charter",
+      "title": "Подготовка проекта нового устава ТСЖ или ТСН",
+      "description": "Разработка новой редакции устава ТСЖ или ТСН, включая структуру органов управления, компетенции, порядок голосования и регистрационные положения.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "hoa",
+        "matter": "charter",
+        "work_type": "drafting"
+      },
+      "aliases": [
+        "составление устава ТСЖ",
+        "проект устава ТСН"
+      ],
+      "examples": [
+        "Подготовка новой редакции устава ТСЖ для утверждения общим собранием"
+      ],
+      "non_examples": [
+        "Только правовая проверка действующего устава"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.hoa.charter.review",
+      "parent_code": "lm.v1.housing.hoa.charter",
+      "title": "Правовая проверка устава ТСЖ или ТСН",
+      "description": "Анализ действующего устава ТСЖ или ТСН на соответствие законодательству, внутренним процедурам и практическим задачам управления.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "hoa",
+        "matter": "charter",
+        "work_type": "review"
+      },
+      "aliases": [
+        "проверка устава ТСЖ",
+        "экспертиза устава ТСН"
+      ],
+      "examples": [
+        "Заключение о рисках в действующем уставе ТСЖ"
+      ],
+      "non_examples": [
+        "Разработка нового устава с нуля"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.mkd",
+      "parent_code": "lm.v1.housing",
+      "title": "Многоквартирный дом",
+      "description": "Дела, связанные с управлением многоквартирным домом, общим имуществом, решениями собственников и процедурами МКД.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "mkd"
+      },
+      "aliases": [
+        "МКД",
+        "многоквартирный дом"
+      ],
+      "examples": [
+        "Подготовка общего собрания собственников",
+        "Оспаривание решения общего собрания"
+      ],
+      "non_examples": [
+        "Индивидуальный жилой дом без общего имущества МКД"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.mkd.general_meeting",
+      "parent_code": "lm.v1.housing.mkd",
+      "title": "Общее собрание собственников МКД",
+      "description": "Дела, связанные с подготовкой, проведением, оформлением и оспариванием решений общего собрания собственников помещений в МКД.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "mkd",
+        "matter": "general_meeting"
+      },
+      "aliases": [
+        "ОСС",
+        "общее собрание собственников"
+      ],
+      "examples": [
+        "Подготовка бюллетеней ОСС",
+        "Оспаривание решения ОСС"
+      ],
+      "non_examples": [
+        "Собрание членов ТСЖ без вопросов собственников МКД"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.mkd.general_meeting.preparation",
+      "parent_code": "lm.v1.housing.mkd.general_meeting",
+      "title": "Подготовка общего собрания собственников МКД",
+      "description": "Подготовка повестки, уведомлений, бюллетеней, реестра собственников, проектов решений и материалов для общего собрания собственников.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "mkd",
+        "matter": "general_meeting",
+        "scenario": "preparation"
+      },
+      "aliases": [
+        "подготовка ОСС",
+        "документы для общего собрания"
+      ],
+      "examples": [
+        "Комплект бюллетеней для очно-заочного голосования собственников"
+      ],
+      "non_examples": [
+        "Судебное оспаривание уже принятого решения"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.housing.mkd.general_meeting.challenge",
+      "parent_code": "lm.v1.housing.mkd.general_meeting",
+      "title": "Оспаривание решения общего собрания собственников МКД",
+      "description": "Дела о признании недействительным решения общего собрания собственников, включая споры о кворуме, уведомлении, бюллетенях и подсчете голосов.",
+      "domain": "housing",
+      "facets": {
+        "subdomain": "mkd",
+        "matter": "general_meeting",
+        "scenario": "challenge"
+      },
+      "aliases": [
+        "оспаривание ОСС",
+        "недействительность решения общего собрания"
+      ],
+      "examples": [
+        "Иск о признании решения ОСС недействительным из-за отсутствия кворума"
+      ],
+      "non_examples": [
+        "Подготовка нового собрания без судебного спора"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.real_estate",
+      "parent_code": null,
+      "title": "Недвижимость",
+      "description": "Юридические дела, связанные с объектами недвижимости, правами на них, регистрацией, кадастровыми вопросами и сделками.",
+      "domain": "real_estate",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "недвижимость",
+        "вещные права"
+      ],
+      "examples": [
+        "Оспаривание кадастровой стоимости",
+        "Регистрация права собственности"
+      ],
+      "non_examples": [
+        "Взыскание коммунальной задолженности без спора о праве на объект"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.real_estate.cadastral_value",
+      "parent_code": "lm.v1.real_estate",
+      "title": "Кадастровая стоимость",
+      "description": "Дела, связанные с кадастровой стоимостью объектов недвижимости, ее установлением, проверкой и оспариванием.",
+      "domain": "real_estate",
+      "facets": {
+        "subdomain": "cadastral_value"
+      },
+      "aliases": [
+        "кадастровая стоимость"
+      ],
+      "examples": [
+        "Оспаривание кадастровой стоимости помещения"
+      ],
+      "non_examples": [
+        "Спор о рыночной цене в договоре купли-продажи"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.real_estate.cadastral_value.challenge",
+      "parent_code": "lm.v1.real_estate.cadastral_value",
+      "title": "Оспаривание кадастровой стоимости",
+      "description": "Административное, судебное или внесудебное оспаривание кадастровой стоимости объекта недвижимости.",
+      "domain": "real_estate",
+      "facets": {
+        "subdomain": "cadastral_value",
+        "scenario": "challenge"
+      },
+      "aliases": [
+        "снижение кадастровой стоимости",
+        "пересмотр кадастровой стоимости"
+      ],
+      "examples": [
+        "Заявление об установлении кадастровой стоимости в размере рыночной"
+      ],
+      "non_examples": [
+        "Исправление технической ошибки без пересмотра стоимости"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.contract",
+      "parent_code": null,
+      "title": "Договорная работа",
+      "description": "Юридические дела, связанные с подготовкой, проверкой, согласованием, исполнением и нарушением договоров.",
+      "domain": "contract",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "договоры",
+        "контракты"
+      ],
+      "examples": [
+        "Проверка договора аренды",
+        "Претензия по нарушению договора"
+      ],
+      "non_examples": [
+        "Корпоративный спор без договорной основы"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.contract.review",
+      "parent_code": "lm.v1.contract",
+      "title": "Проверка договора",
+      "description": "Правовая проверка договора, выявление рисков, подготовка замечаний и предложений по редакции.",
+      "domain": "contract",
+      "facets": {
+        "matter": "review"
+      },
+      "aliases": [
+        "экспертиза договора",
+        "анализ договора"
+      ],
+      "examples": [
+        "Проверка договора поставки перед подписанием"
+      ],
+      "non_examples": [
+        "Судебный спор по уже нарушенному договору"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.contract.review.general",
+      "parent_code": "lm.v1.contract.review",
+      "title": "Общая правовая проверка договора",
+      "description": "Проверка договора без выделения специального отраслевого типа, включая риски, существенные условия, ответственность, сроки и порядок исполнения.",
+      "domain": "contract",
+      "facets": {
+        "matter": "review",
+        "scenario": "general"
+      },
+      "aliases": [
+        "общая проверка договора"
+      ],
+      "examples": [
+        "Правовая проверка типового договора оказания услуг"
+      ],
+      "non_examples": [
+        "Узкоспециализированная проверка договора в сфере закупок"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.contract.claim",
+      "parent_code": "lm.v1.contract",
+      "title": "Договорная претензия",
+      "description": "Претензионная работа, связанная с нарушением договора, требованием оплаты, исполнения, устранения недостатков или возмещения убытков.",
+      "domain": "contract",
+      "facets": {
+        "matter": "claim"
+      },
+      "aliases": [
+        "претензия по договору"
+      ],
+      "examples": [
+        "Претензия о просрочке оплаты"
+      ],
+      "non_examples": [
+        "Проверка договора до его подписания"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.contract.claim.breach",
+      "parent_code": "lm.v1.contract.claim",
+      "title": "Претензия о нарушении договора",
+      "description": "Подготовка или сопровождение претензии, основанной на нарушении договорных обязательств.",
+      "domain": "contract",
+      "facets": {
+        "matter": "claim",
+        "scenario": "breach"
+      },
+      "aliases": [
+        "претензия о нарушении обязательств"
+      ],
+      "examples": [
+        "Претензия подрядчику о нарушении срока выполнения работ"
+      ],
+      "non_examples": [
+        "Исковое заявление без претензионной стадии"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.enforcement",
+      "parent_code": null,
+      "title": "Исполнительное производство",
+      "description": "Дела, связанные с принудительным исполнением судебных актов, исполнительными документами, приставами и взысканием.",
+      "domain": "enforcement",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "исполнение",
+        "ФССП"
+      ],
+      "examples": [
+        "Работа с судебным приставом",
+        "Взыскание по исполнительному листу"
+      ],
+      "non_examples": [
+        "Судебное рассмотрение спора до выдачи исполнительного документа"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.enforcement.debt_recovery",
+      "parent_code": "lm.v1.enforcement",
+      "title": "Исполнительное взыскание задолженности",
+      "description": "Исполнительные действия и юридическое сопровождение взыскания задолженности после получения исполнительного документа.",
+      "domain": "enforcement",
+      "facets": {
+        "matter": "debt_recovery"
+      },
+      "aliases": [
+        "исполнительное взыскание долга"
+      ],
+      "examples": [
+        "Подача исполнительного листа приставам"
+      ],
+      "non_examples": [
+        "Досудебная претензия о взыскании долга"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.enforcement.debt_recovery.bailiff",
+      "parent_code": "lm.v1.enforcement.debt_recovery",
+      "title": "Сопровождение взыскания через судебного пристава",
+      "description": "Юридическое сопровождение исполнительного производства у судебного пристава, включая заявления, жалобы, контроль действий и розыск имущества.",
+      "domain": "enforcement",
+      "facets": {
+        "matter": "debt_recovery",
+        "scenario": "bailiff"
+      },
+      "aliases": [
+        "работа с приставом",
+        "сопровождение ФССП"
+      ],
+      "examples": [
+        "Жалоба на бездействие судебного пристава-исполнителя"
+      ],
+      "non_examples": [
+        "Подача искового заявления о взыскании долга"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.bankruptcy",
+      "parent_code": null,
+      "title": "Банкротство",
+      "description": "Дела, связанные с несостоятельностью граждан и организаций, процедурами банкротства, требованиями кредиторов и сопровождением должников.",
+      "domain": "bankruptcy",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "несостоятельность"
+      ],
+      "examples": [
+        "Банкротство гражданина",
+        "Включение требования кредитора в реестр"
+      ],
+      "non_examples": [
+        "Обычное исполнительное производство без банкротства"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.bankruptcy.individual",
+      "parent_code": "lm.v1.bankruptcy",
+      "title": "Банкротство гражданина",
+      "description": "Дела, связанные с банкротством физического лица, включая подготовку заявления, сопровождение должника или кредитора.",
+      "domain": "bankruptcy",
+      "facets": {
+        "subdomain": "individual"
+      },
+      "aliases": [
+        "банкротство физлица",
+        "личное банкротство"
+      ],
+      "examples": [
+        "Заявление гражданина о признании банкротом"
+      ],
+      "non_examples": [
+        "Банкротство юридического лица"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.bankruptcy.individual.debtor",
+      "parent_code": "lm.v1.bankruptcy.individual",
+      "title": "Сопровождение должника в банкротстве гражданина",
+      "description": "Юридическое сопровождение физического лица-должника в деле о банкротстве.",
+      "domain": "bankruptcy",
+      "facets": {
+        "subdomain": "individual",
+        "party_role": "debtor"
+      },
+      "aliases": [
+        "банкротство гражданина-должника"
+      ],
+      "examples": [
+        "Подготовка заявления гражданина-должника о банкротстве"
+      ],
+      "non_examples": [
+        "Представление кредитора в банкротстве гражданина"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    }
+  ]
+}

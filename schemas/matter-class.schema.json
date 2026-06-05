@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/lawlabs/legal-matter-classification/schemas/matter-class.schema.json",
+  "title": "Legal Matter Classification",
+  "type": "object",
+  "required": [
+    "version",
+    "language",
+    "namespace",
+    "classes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/matterClass"
+      },
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "matterClass": {
+      "type": "object",
+      "required": [
+        "code",
+        "parent_code",
+        "title",
+        "description",
+        "domain",
+        "status",
+        "version_introduced"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^lm\\.v[0-9]+(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "parent_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^lm\\.v[0-9]+(\\.[a-z][a-z0-9_]*)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "facets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "array",
+              "null"
+            ]
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "non_examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active",
+            "deprecated"
+          ]
+        },
+        "version_introduced": {
+          "type": "string"
+        },
+        "deprecated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replaced_by_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^lm\\.v[0-9]+(\\.[a-z][a-z0-9_]*)+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

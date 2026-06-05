@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/external-mapping.schema.json",
+  "version": "0.1.0-draft",
+  "mappings": [
+    {
+      "matter_class_code": "lm.v1.housing.utilities.debt.collection",
+      "external_system": "mos-gorsud",
+      "external_code": "597f835",
+      "external_text": "124 - О взыскании платы за жилую площадь и коммунальные платежи, тепло и электроэнергию",
+      "source_url": null,
+      "confidence": 0.85,
+      "valid_from": null,
+      "valid_to": null,
+      "notes": "Example mapping only. External classifier terms and identifiers should be verified before production use."
+    }
+  ]
+}
