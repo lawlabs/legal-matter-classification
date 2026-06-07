@@ -687,6 +687,54 @@
       "replaced_by_code": null
     },
     {
+      "code": "lm.v1.contract.drafting",
+      "parent_code": "lm.v1.contract",
+      "title": "Разработка документов",
+      "description": "Подготовка проектов договоров и иных правовых документов: структура, существенные условия, ответственность, риски.",
+      "domain": "contract",
+      "facets": {
+        "matter": "drafting"
+      },
+      "aliases": [
+        "разработка договора",
+        "составление документов"
+      ],
+      "examples": [
+        "Подготовка проекта договора оказания услуг"
+      ],
+      "non_examples": [
+        "Проверка уже готового договора контрагента"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.contract.drafting.general",
+      "parent_code": "lm.v1.contract.drafting",
+      "title": "Разработка документа (общее)",
+      "description": "Подготовка проекта документа без выделения специального отраслевого типа.",
+      "domain": "contract",
+      "facets": {
+        "matter": "drafting",
+        "scenario": "general"
+      },
+      "aliases": [
+        "разработка документов"
+      ],
+      "examples": [
+        "Подготовка проекта договора по запросу клиента"
+      ],
+      "non_examples": [
+        "Узкоспециализированная разработка устава ТСЖ"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
       "code": "lm.v1.enforcement",
       "parent_code": null,
       "title": "Исполнительное производство",
@@ -825,6 +873,103 @@
       ],
       "non_examples": [
         "Представление кредитора в банкротстве гражданина"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.intake",
+      "parent_code": null,
+      "title": "Приём и консультирование",
+      "description": "Операционные дела стадии приёма обращения: первичная консультация и квалификация запроса до отнесения к конкретному matter.",
+      "domain": "intake",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "приём",
+        "консультирование"
+      ],
+      "examples": [
+        "Первичная консультация клиента",
+        "Квалификация обращения"
+      ],
+      "non_examples": [
+        "Ведение уже классифицированного судебного дела"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.intake.consultation",
+      "parent_code": "lm.v1.intake",
+      "title": "Консультация",
+      "description": "Правовая консультация по обращению клиента.",
+      "domain": "intake",
+      "facets": {
+        "subdomain": "consultation"
+      },
+      "aliases": [
+        "консультация"
+      ],
+      "examples": [
+        "Устная или письменная консультация по ситуации клиента"
+      ],
+      "non_examples": [
+        "Полное сопровождение дела после консультации"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.intake.consultation.general",
+      "parent_code": "lm.v1.intake.consultation",
+      "title": "Первичная консультация (общая)",
+      "description": "Первичная консультация и квалификация обращения до отнесения к конкретному matter.",
+      "domain": "intake",
+      "facets": {
+        "subdomain": "consultation",
+        "scenario": "general"
+      },
+      "aliases": [
+        "первичная консультация",
+        "приём обращения"
+      ],
+      "examples": [
+        "Приём обращения и предварительная правовая оценка"
+      ],
+      "non_examples": [
+        "Ведение конкретного спора"
+      ],
+      "status": "active",
+      "version_introduced": "0.1.0-draft",
+      "deprecated_at": null,
+      "replaced_by_code": null
+    },
+    {
+      "code": "lm.v1.other",
+      "parent_code": null,
+      "title": "Прочее",
+      "description": "Резервный класс для дел, пока не отнесённых ни к одному классу. Использовать только как крайний случай; при возможности заменять конкретным matter.",
+      "domain": "other",
+      "facets": {
+        "level": "domain"
+      },
+      "aliases": [
+        "прочее",
+        "не классифицировано"
+      ],
+      "examples": [
+        "Дело, тип которого ещё не определён"
+      ],
+      "non_examples": [
+        "Любое дело, для которого существует подходящий класс"
       ],
       "status": "active",
       "version_introduced": "0.1.0-draft",

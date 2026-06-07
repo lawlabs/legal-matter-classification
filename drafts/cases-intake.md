@@ -45,9 +45,9 @@ Copy this block for each new batch.
 
 | # | Input description | Proposed code | Parent code | Confidence | Notes | Status |
 |---|---|---|---|---|---|---|
-| 1 | Разработка/подготовка договора или иного документа (генерик). | `lm.v1.contract.drafting.general` | `lm.v1.contract.drafting` | medium | legalic «Разработка документов». Нужны родитель `lm.v1.contract.drafting` и общий сценарий. | proposed |
-| 2 | Первичная консультация / приём обращения до классификации matter. | `lm.v1.intake.consultation.general` | `lm.v1.intake.consultation` | medium | Операционный слой. Канон пока не имеет intake-домена. | proposed |
-| 3 | Generic-fallback, когда ни один класс не подходит. | `lm.v1.other` | `null` | medium | Мета-класс. Использовать только как крайний случай; не для постоянной классификации. | needs-review |
+| 1 | Разработка/подготовка договора или иного документа (генерик). | `lm.v1.contract.drafting.general` | `lm.v1.contract.drafting` | medium | Перенесено в data/ (с родителем `lm.v1.contract.drafting`). | accepted |
+| 2 | Первичная консультация / приём обращения до классификации matter. | `lm.v1.intake.consultation.general` | `lm.v1.intake.consultation` | medium | Перенесено в data/ (домен `intake` + `intake.consultation`). | accepted |
+| 3 | Generic-fallback, когда ни один класс не подходит. | `lm.v1.other` | `null` | medium | Перенесено в data/ как мета-класс. Использовать только как крайний случай. | accepted |
 | 4 | Оспаривание увольнения работником. | `lm.v1.labor.dismissal.challenge` | `lm.v1.labor.dismissal` | low | Требует ввода домена `labor`. | proposed |
 | 5 | Взыскание алиментов. | `lm.v1.family.alimony.recovery` | `lm.v1.family.alimony` | low | Требует ввода домена `family`. | proposed |
 | 6 | «Судебное представительство» как тип дела. | — | — | — | REJECTED как matter: это work_type=representation внутри конкретного matter (спор + сценарий `.lawsuit`), не отдельный код. | rejected |
